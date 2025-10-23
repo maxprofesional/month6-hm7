@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap");
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 24px;
+  color: #ffd700;
+  font-family: "Orbitron", sans-serif;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom, #0a0a0a 0%, #000 100%);
+}
+
+/* ---------- Анимация звезд ---------- */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: transparent;
+  top: -50%;
+  left: -50%;
+  z-index: 0;
+  box-shadow: 100px 50px white, 300px 200px white, 600px 100px white,
+    900px 300px white, 1200px 150px white, 1500px 400px white, 1800px 50px white,
+    2000px 250px white, 2200px 300px white;
+  animation: moveStars 100s linear infinite;
+}
+
+@keyframes moveStars {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(-1000px) translateX(-500px);
+  }
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 16px;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.heroImage {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+}
+
+/* ---------- Features Section ---------- */
+.features {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.featureCard {
+  flex: 1 1 30%;
+  background: rgba(20, 20, 20, 0.85);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.featureCard h2 {
+  margin-bottom: 8px;
+}
+
+.featureCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.5);
+}
+
+/* ---------- Кнопка на карточке ---------- */
+.featureButton {
+  background-color: #ffd700;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.featureButton:hover {
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+}
+
+/* ---------- About Section ---------- */
+.about {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.about h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  text-shadow: 0 0 6px #ffd700;
+}
+
+.about p {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.about img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+}

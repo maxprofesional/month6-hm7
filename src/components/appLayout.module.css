@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap");
+
+.layout {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #0a0a0a 0%, #000 100%);
+  color: #ffd700;
+  font-family: "Orbitron", sans-serif;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  background: linear-gradient(90deg, #000 0%, #111 100%);
+  border-bottom: 1px solid #ffd700;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  color: #ffd700;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px #ffd700;
+  margin-right: 24px;
+  cursor: pointer;
+}
+
+.logoWhite {
+  color: white;
+}
+
+.menu {
+  flex: 1;
+  background: transparent !important;
+  border-bottom: none !important;
+  color: #ffd700 !important;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Hover и active для меню */
+:global(.ant-menu-dark .ant-menu-item:hover) {
+  background: rgba(255, 215, 0, 0.2) !important;
+  color: #ffd700 !important;
+}
+
+:global(.ant-menu-dark .ant-menu-item-selected) {
+  background: rgba(255, 215, 0, 0.3) !important;
+  color: #fff !important;
+}
+
+/* ---------- CONTENT ---------- */
+.content {
+  padding: 24px 48px;
+  color: #ffd700;
+}
+
+.contentBox {
+  background: rgba(20, 20, 20, 0.8);
+  min-height: 280px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  background: #000;
+  color: #ffd700;
+  border-top: 1px solid #333;
+  padding: 16px 0;
+  font-family: "Orbitron", sans-serif;
+  text-shadow: 0 0 6px #ffd700;
+}
