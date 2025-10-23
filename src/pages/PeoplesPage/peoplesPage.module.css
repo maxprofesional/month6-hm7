@@ -1,0 +1,51 @@
+.container {
+  color: #ffe81f;
+  background-color: #000;
+  min-height: 100vh;
+  padding: 40px;
+  font-family: "Orbitron", sans-serif;
+}
+
+.title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px #ffe81f;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid #ffe81f;
+  border-radius: 8px;
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ffe81f;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.loading,
+.error {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 1.5rem;
+}
