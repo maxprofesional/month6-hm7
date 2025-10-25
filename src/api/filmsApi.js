@@ -3,8 +3,10 @@ import { api } from "./api";
 export const filmsApi = {
   getAll: async () => {
     const res = await api.get("/films/");
-    console.log(res);
-    return res;
+    return res.data.results;
   },
-  getById: (id) => api.get(`/films/${id}/`),
+  getById: async (url) => {
+    const res = await api.get(`/films/${url}/`);
+    return res.data;
+  },
 };

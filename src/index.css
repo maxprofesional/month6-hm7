@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap");
+
 html,
 body,
 #root {
@@ -8,4 +10,5 @@ body,
 
 body {
   background-color: #1d1b3c;
+  font-family: "Orbitron", sans-serif;
 }

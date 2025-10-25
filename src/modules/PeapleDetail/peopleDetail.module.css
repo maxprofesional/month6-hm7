@@ -1,0 +1,34 @@
+.container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  color: yellow;
+}
+
+.card {
+  width: 600px;
+  background-color: #2f2828;
+  padding: 20px;
+  border-radius: 12px;
+  color: yellow;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  color: yellow;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.section {
+  margin-top: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}

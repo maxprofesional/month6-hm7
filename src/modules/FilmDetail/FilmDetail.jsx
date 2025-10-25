@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { Spin, Typography, Tag } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import { Spin, Typography, Tag, Button } from "antd";
 import { filmsApi } from "../../api/filmsApi";
 import styles from "./filmDetail.module.css";
 import { planetsApi } from "../../api/planetsApi";
+import { useStarWars } from "../../store/starWars";
+import { changeUrlFromId } from "../../utils/changeUrlFromId";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -11,16 +13,23 @@ const FilmDetail = () => {
   const { id } = useParams();
   const [film, setFilm] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { characters, planets, getCharacters, getPlanets } = useStarWars();
+  const [planetsId, setPlanetsId] = useState([]);
+  const navigate = useNavigate();
+
+  const NavPlanetDetail = (id) => {
+    navigate(`/planet/${id}`);
+  };
 
   useEffect(() => {
     const fetchFilm = async () => {
       try {
+        console.log(id);
         const data = await filmsApi.getById(id);
-        setFilm(data.data);
-        console.log(data.data);
-        const ids = data.data.planets[0].split("/").filter(Boolean).pop();
-        const planet = await planetsApi.getById(ids);
-        console.log(planet.data);
+        setFilm(data);
+        await getPlanets();
+        const idPlanets = data.planets.map((planet) => changeUrlFromId(planet));
+        setPlanetsId(idPlanets);
       } catch (error) {
         console.error("Ошибка при загрузке фильма:", error);
       } finally {
@@ -45,11 +54,10 @@ const FilmDetail = () => {
       </div>
     );
 
-  // Функция для генерации тегов по массиву ссылок
   const renderTags = (items) =>
     items.map((item, index) => (
       <Tag key={index} color="blue">
-        {item.split("/").filter(Boolean).pop()} {/* берём ID из ссылки */}
+        {item.split("/").filter(Boolean).pop()}
       </Tag>
     ));
 
@@ -81,7 +89,20 @@ const FilmDetail = () => {
 
       <div className={styles.section}>
         <strong>Planets:</strong>
-        <div className={styles.tags}>{renderTags(film.planets)}</div>
+        <div className={styles.tags}>
+          {planets.map((item) => {
+            if (planetsId.includes(changeUrlFromId(item.url))) {
+              return (
+                <Button
+                  onClick={() => NavPlanetDetail(changeUrlFromId(item.url))}
+                  key={item?.url}
+                >
+                  {item?.name}
+                </Button>
+              );
+            }
+          })}
+        </div>
       </div>
 
       <div className={styles.section}>
